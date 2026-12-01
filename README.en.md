@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-medrec-qc-hero-en-dark.webp">
-  <img src="docs/assets/dsh-medrec-qc-hero-en-light.webp" width="100%" alt="dsh-medrec-qc banner: the left column carries the plugin name and two value lines; the right shows eight fields of an inpatient front-sheet export with the blank medical-record-number cell ringed in red, the MR-001 finding card underneath (row 1, found / basis / source), and the report readout: 1 issue, 14 skipped, error 1 · warn 0 · info 0">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-medrec-qc/main/docs/assets/dsh-medrec-qc-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-medrec-qc/main/docs/assets/dsh-medrec-qc-hero-en-light.webp" width="100%" alt="dsh-medrec-qc banner: the left column carries the plugin name and two value lines; the right shows eight fields of an inpatient front-sheet export with the blank medical-record-number cell ringed in red, the MR-001 finding card underneath (row 1, found / basis / source), and the report readout: 1 issue, 14 skipped, error 1 · warn 0 · info 0">
 </picture>
 
 # dsh-medrec-qc
@@ -47,8 +47,8 @@ Cases that need human judgement — a diagnosis incompatible with the recorded s
 It reads a file and returns a list: no network, no model call, no writes, so the same material can be checked as often as you like; swap the rule pack and you swap the whole rule set.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-medrec-qc-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-medrec-qc-flow-v5-light.svg" width="100%" alt="dsh-medrec-qc structure: parseMaterial() normalises the export into 21 canonical keys; runCheck() runs all 15 rules in three severity decks (10 error / 4 warn / 1 info); in the quickstart sample MR-001 fires, 12 rules run clean, MR-012 has no column and MR-015 has no death case; every rule that did not produce a difference is written to skipped[] with a reason; buildView() projects issues[] and skipped[] into markdown / reportJson, and the verdict stays with the reviewer">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-medrec-qc/main/docs/assets/dsh-medrec-qc-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-medrec-qc/main/docs/assets/dsh-medrec-qc-flow-v5-light.svg" width="100%" alt="dsh-medrec-qc structure: parseMaterial() normalises the export into 21 canonical keys; runCheck() runs all 15 rules in three severity decks (10 error / 4 warn / 1 info); in the quickstart sample MR-001 fires, 12 rules run clean, MR-012 has no column and MR-015 has no death case; every rule that did not produce a difference is written to skipped[] with a reason; buildView() projects issues[] and skipped[] into markdown / reportJson, and the verdict stays with the reviewer">
 </picture>
 
 ## Three-step setup
@@ -123,7 +123,7 @@ Every PerryLink plugin is listed in the built-in DSH Desktop market: **Market �
 
 ### Examples
 
-![dsh-medrec-qc: real terminal run](docs/assets/dsh-medrec-qc-demo.gif)
+![dsh-medrec-qc: real terminal run](https://raw.githubusercontent.com/PerryLink/dsh-medrec-qc/main/docs/assets/dsh-medrec-qc-demo.gif)
 
 *Animated replay of a real run recorded in this repository.*
 

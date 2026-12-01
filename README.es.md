@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-medrec-qc-hero-en-dark.webp">
-  <img src="docs/assets/dsh-medrec-qc-hero-en-light.webp" width="100%" alt="Banner de dsh-medrec-qc: la columna izquierda lleva el nombre del plugin y dos líneas de valor; a la derecha, ocho campos de una exportación de la hoja frontal con la celda vacía del número de historia clínica marcada en rojo, la tarjeta del hallazgo MR-001 (fila 1, found / basis / source) y la lectura del informe: 1 incidencia, 14 omitidas, error 1 · warn 0 · info 0">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-medrec-qc/main/docs/assets/dsh-medrec-qc-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-medrec-qc/main/docs/assets/dsh-medrec-qc-hero-en-light.webp" width="100%" alt="Banner de dsh-medrec-qc: la columna izquierda lleva el nombre del plugin y dos líneas de valor; a la derecha, ocho campos de una exportación de la hoja frontal con la celda vacía del número de historia clínica marcada en rojo, la tarjeta del hallazgo MR-001 (fila 1, found / basis / source) y la lectura del informe: 1 incidencia, 14 omitidas, error 1 · warn 0 · info 0">
 </picture>
 
 # dsh-medrec-qc
@@ -45,11 +45,11 @@ Los casos que requieren juicio humano —un diagnóstico incompatible con el sex
 Lee un archivo y devuelve una lista: sin red, sin llamadas al modelo, sin escrituras; el mismo material puede revisarse tantas veces como quieras, y cambiar el paquete de reglas cambia todo el conjunto de comprobaciones.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-medrec-qc-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-medrec-qc-flow-v5-light.svg" width="100%" alt="Estructura de dsh-medrec-qc: parseMaterial() normaliza la exportación en 21 claves canónicas; runCheck() ejecuta las 15 reglas en tres niveles de gravedad (10 error / 4 warn / 1 info); en la muestra quickstart MR-001 se dispara, 12 reglas se ejecutan sin diferencias, MR-012 no tiene columna y MR-015 no tiene caso de fallecimiento; toda regla sin diferencia se escribe en skipped[] con su motivo; buildView() proyecta issues[] y skipped[] en markdown / reportJson, y la conclusión queda en manos de quien revisa">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-medrec-qc/main/docs/assets/dsh-medrec-qc-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-medrec-qc/main/docs/assets/dsh-medrec-qc-flow-v5-light.svg" width="100%" alt="Estructura de dsh-medrec-qc: parseMaterial() normaliza la exportación en 21 claves canónicas; runCheck() ejecuta las 15 reglas en tres niveles de gravedad (10 error / 4 warn / 1 info); en la muestra quickstart MR-001 se dispara, 12 reglas se ejecutan sin diferencias, MR-012 no tiene columna y MR-015 no tiene caso de fallecimiento; toda regla sin diferencia se escribe en skipped[] con su motivo; buildView() proyecta issues[] y skipped[] en markdown / reportJson, y la conclusión queda en manos de quien revisa">
 </picture>
 
-![dsh-medrec-qc: ejecución real de terminal](docs/assets/dsh-medrec-qc-demo.gif)
+![dsh-medrec-qc: ejecución real de terminal](https://raw.githubusercontent.com/PerryLink/dsh-medrec-qc/main/docs/assets/dsh-medrec-qc-demo.gif)
 
 *Repetición animada de una ejecución real registrada en este repositorio.*
 

@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-medrec-qc-hero-en-dark.webp">
-  <img src="docs/assets/dsh-medrec-qc-hero-en-light.webp" width="100%" alt="dsh-medrec-qc बैनर: बाएँ स्तंभ में प्लगइन का नाम और दो मूल्य-पंक्तियाँ; दाईं ओर इनपेशेंट फ़्रंट-शीट एक्सपोर्ट के आठ फ़ील्ड, खाली मेडिकल रिकॉर्ड नंबर सेल लाल घेरे में, नीचे MR-001 निष्कर्ष कार्ड (पंक्ति 1, found / basis / source) और रिपोर्ट रीडिंग: 1 issue, 14 skipped, error 1 · warn 0 · info 0">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-medrec-qc/main/docs/assets/dsh-medrec-qc-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-medrec-qc/main/docs/assets/dsh-medrec-qc-hero-en-light.webp" width="100%" alt="dsh-medrec-qc बैनर: बाएँ स्तंभ में प्लगइन का नाम और दो मूल्य-पंक्तियाँ; दाईं ओर इनपेशेंट फ़्रंट-शीट एक्सपोर्ट के आठ फ़ील्ड, खाली मेडिकल रिकॉर्ड नंबर सेल लाल घेरे में, नीचे MR-001 निष्कर्ष कार्ड (पंक्ति 1, found / basis / source) और रिपोर्ट रीडिंग: 1 issue, 14 skipped, error 1 · warn 0 · info 0">
 </picture>
 
 # dsh-medrec-qc
@@ -45,11 +45,11 @@ dsh plugin --profile <name> add dsh-medrec-qc
 यह फ़ाइल पढ़ता है और सूची देता है: कोई नेटवर्क नहीं, कोई मॉडल कॉल नहीं, कोई फ़ाइल लेखन नहीं; वही सामग्री जितनी बार चाहें जाँची जा सकती है, और नियम पैक बदलने से पूरा नियम-समूह बदल जाता है।
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-medrec-qc-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-medrec-qc-flow-v5-light.svg" width="100%" alt="dsh-medrec-qc संरचना: parseMaterial() एक्सपोर्ट को 21 मानक कुंजियों में सामान्य करता है; runCheck() सभी 15 नियम तीन गंभीरता-स्तरों (10 error / 4 warn / 1 info) में चलाता है; quickstart नमूने में MR-001 पकड़ में आता है, 12 नियम बिना अंतर के चलते हैं, MR-012 में कॉलम नहीं है और MR-015 में मृत्यु-मामला नहीं है; जिस नियम में अंतर नहीं मिला वह कारण सहित skipped[] में जाता है; buildView() issues[] और skipped[] को markdown / reportJson में प्रोजेक्ट करता है, और निर्णय समीक्षक के पास रहता है">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-medrec-qc/main/docs/assets/dsh-medrec-qc-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-medrec-qc/main/docs/assets/dsh-medrec-qc-flow-v5-light.svg" width="100%" alt="dsh-medrec-qc संरचना: parseMaterial() एक्सपोर्ट को 21 मानक कुंजियों में सामान्य करता है; runCheck() सभी 15 नियम तीन गंभीरता-स्तरों (10 error / 4 warn / 1 info) में चलाता है; quickstart नमूने में MR-001 पकड़ में आता है, 12 नियम बिना अंतर के चलते हैं, MR-012 में कॉलम नहीं है और MR-015 में मृत्यु-मामला नहीं है; जिस नियम में अंतर नहीं मिला वह कारण सहित skipped[] में जाता है; buildView() issues[] और skipped[] को markdown / reportJson में प्रोजेक्ट करता है, और निर्णय समीक्षक के पास रहता है">
 </picture>
 
-![dsh-medrec-qc का असली टर्मिनल रन](docs/assets/dsh-medrec-qc-demo.gif)
+![dsh-medrec-qc का असली टर्मिनल रन](https://raw.githubusercontent.com/PerryLink/dsh-medrec-qc/main/docs/assets/dsh-medrec-qc-demo.gif)
 
 *इस रिपॉज़िटरी में दर्ज असली रन का एनिमेटेड रीप्ले।*
 
