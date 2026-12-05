@@ -7,13 +7,13 @@
 
 # dsh-medrec-qc
 
-Current version `0.2.16`.
+Current version `0.2.17`.
 
 **Check one inpatient front-sheet export and get back a line-by-line list of which row, which column, what differs, and which clause says so.**
 
 A DeepSeek Harness checker for medical-record rooms and quality-control teams: the rule pack is data, every finding carries its citation, and it lists differences only — it never rules.
 
-Last verified on DeepSeek Harness `dsh-v0.2.3-alpha.1` (2026-11-22).
+Last verified on DeepSeek Harness `dsh-v0.2.3-alpha.4` (2026-12-05).
 
 [Install](#three-step-setup) · [Configuration](#configuration) · [FAQ](#faq) · [简体中文](README.md) · [English](README.en.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
 

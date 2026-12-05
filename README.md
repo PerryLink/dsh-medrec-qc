@@ -7,13 +7,13 @@
 
 # dsh-medrec-qc
 
-当前版本 `0.2.16`。
+当前版本 `0.2.17`。
 
 **核对一份病案首页导出表，逐条列出哪一行、哪一栏、差什么、依据哪条。**
 
 面向病案室与质控科的 DeepSeek Harness 检查器：规则库与代码分离，每条差异都带条款出处；只列差异，不下结论。
 
-最近一次核验：DeepSeek Harness `dsh-v0.2.3-alpha.1`（2026-11-22）。
+最近一次核验：DeepSeek Harness `dsh-v0.2.3-alpha.4`（2026-12-05）。
 
 [安装](#三步上手) · [配置](#配置) · [FAQ](#faq) · [简体中文](README.md) · [English](README.en.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
 
