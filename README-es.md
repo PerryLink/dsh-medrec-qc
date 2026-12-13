@@ -1,13 +1,12 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-medrec-qc/main/docs/assets/dsh-medrec-qc-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-medrec-qc/main/docs/assets/dsh-medrec-qc-hero-en-light.webp" width="100%" alt="Banner de dsh-medrec-qc: la columna izquierda lleva el nombre del plugin y dos líneas de valor; a la derecha, ocho campos de una exportación de la hoja frontal con la celda vacía del número de historia clínica marcada en rojo, la tarjeta del hallazgo MR-001 (fila 1, found / basis / source) y la lectura del informe: 1 incidencia, 14 omitidas, error 1 · warn 0 · info 0">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-medrec-qc/main/docs/assets/dsh-medrec-qc-tool-card-2026-12-13.png" width="100%" alt="Tarjeta real del resultado de dsh-medrec-qc: la llamada medrec_qc expandida en la interfaz web de DeepSeek Harness, con sus argumentos de entrada y el informe real de control del frontispicio del historial clínico (totales: 1 error · 0 avisos · 0 referencias; MR-001 tiene el 病案号 / número de historia vacío; 14 comprobaciones más no se ejecutaron)">
+
+<sub>Captura real (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): representación de la interfaz web del resultado de <code>medrec_qc</code> — la ruta absoluta de la exportación de muestra de la hoja de rosto como entrada y el informe Markdown real de control de calidad como salida (totales: 1 error · 0 avisos · 0 referencias; MR-001: el 病案号 / número de historia de la fila 1 está vacío, según el anexo 1 de los indicadores nacionales de 2016; 14 comprobaciones más no se ejecutaron). La sesión es un fixture construido a partir de la salida real de la herramienta y cargado por el host, no un mockup.</sub>
 
 # dsh-medrec-qc
 
-Versión actual `0.2.21`.
+Versión actual `0.2.22`.
 
 **Revisa una exportación de la hoja frontal del historial clínico y devuelve una lista fila por fila: qué fila, qué columna, qué difiere y qué cláusula lo respalda.**
 
@@ -417,6 +416,8 @@ Estructura:
 | `tests/` | vitest; un par de fixtures conforme/violador por regla |
 
 Topics: `dsh`, `dsh-plugin`, `deepseek-harness`, `deepseek`, `cordis`, `medrec`
+
+El hero del README es ahora una **captura real de la tarjeta de resultado de la herramienta**, `docs/assets/dsh-medrec-qc-tool-card-2026-12-13.png`: la salida real de la herramienta sobre la muestra incluida en `samples/quickstart` se convirtió con `make-session.mjs` en una sesión fixture v4 validada por el host, la renderizó la interfaz web de DSH v0.3.0-rc.1 en un `DSH_HOME` aislado y se capturó con Playwright (2026-12-13; tubería de captura: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)). Los banners hero antiguos generados, el diagrama de flujo y las imágenes de demostración permanecen en `docs/assets/` para enlaces externos.
 
 Las imágenes del README se generan programáticamente con [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) —el banner hero con Pillow y el diagrama de estructura como SVG escrito a mano— y es seguro volver a ejecutarlo; el antiguo `dsh-medrec-qc-flow.svg` de una sola versión y las capturas de terminal se conservan en `docs/assets/` para los enlaces existentes, mientras que los README solo referencian el nuevo hero (cuatro archivos, zh/en × claro/oscuro) y el diagrama flow-v5 (claro y oscuro).
 

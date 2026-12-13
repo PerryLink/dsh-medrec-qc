@@ -1,13 +1,12 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-medrec-qc/main/docs/assets/dsh-medrec-qc-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-medrec-qc/main/docs/assets/dsh-medrec-qc-hero-en-light.webp" width="100%" alt="dsh-medrec-qc बैनर: बाएँ स्तंभ में प्लगइन का नाम और दो मूल्य-पंक्तियाँ; दाईं ओर इनपेशेंट फ़्रंट-शीट एक्सपोर्ट के आठ फ़ील्ड, खाली मेडिकल रिकॉर्ड नंबर सेल लाल घेरे में, नीचे MR-001 निष्कर्ष कार्ड (पंक्ति 1, found / basis / source) और रिपोर्ट रीडिंग: 1 issue, 14 skipped, error 1 · warn 0 · info 0">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-medrec-qc/main/docs/assets/dsh-medrec-qc-tool-card-2026-12-13.png" width="100%" alt="dsh-medrec-qc का वास्तविक टूल-परिणाम कार्ड: DeepSeek Harness Web UI में medrec_qc कॉल खुला हुआ, उसके इनपुट आर्ग्युमेंट और वास्तविक मेडिकल-रिकॉर्ड फ्रंट-शीट QC रिपोर्ट (कुल: 1 त्रुटि · 0 चेतावनी · 0 संदर्भ; MR-001 का 病案号 खाली है; 14 और जाँचें नहीं चलीं)">
+
+<sub>वास्तविक स्क्रीनशॉट (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): <code>medrec_qc</code> टूल-परिणाम का Web UI रेंडर — इनपुट में नमूना इनपेशेंट फ्रंट-शीट निर्यात का निरपेक्ष पाथ और आउटपुट में टूल की वास्तविक Markdown QC रिपोर्ट (कुल: 1 त्रुटि · 0 चेतावनी · 0 संदर्भ; MR-001: पंक्ति 1 का 病案号 खाली है, 2016 के राष्ट्रीय संकेतकों के अनुलग्नक 1 के अनुसार; 14 और जाँचें नहीं चलीं)। सत्र वास्तविक टूल-आउटपुट से बनाए fixture से लोड हुआ, कोई mockup नहीं।</sub>
 
 # dsh-medrec-qc
 
-वर्तमान संस्करण `0.2.21`।
+वर्तमान संस्करण `0.2.22`।
 
 **इनपेशेंट मेडिकल रिकॉर्ड की फ़्रंट शीट के एक्सपोर्ट की जाँच करें और पंक्ति-दर-पंक्ति सूची पाएँ: कौन-सी पंक्ति, कौन-सा कॉलम, क्या अंतर है और कौन-सी धारा उसका आधार है।**
 
@@ -417,6 +416,8 @@ node samples/quickstart/run.mjs   # बिल्ड के बाद
 | `tests/` | vitest; प्रति नियम एक अनुरूप/उल्लंघन फ़िक्सचर जोड़ी |
 
 Topics: `dsh`, `dsh-plugin`, `deepseek-harness`, `deepseek`, `cordis`, `medrec`
+
+README का hero अब **वास्तविक टूल-परिणाम स्क्रीनशॉट** है, `docs/assets/dsh-medrec-qc-tool-card-2026-12-13.png`: शामिल `samples/quickstart` नमूने पर टूल का वास्तविक आउटपुट `make-session.mjs` से होस्ट द्वारा सत्यापित v4 सत्र fixture बनाया गया, अलग `DSH_HOME` में DSH v0.3.0-rc.1 Web UI ने उसे रेंडर किया और Playwright से स्क्रीनशॉट लिया गया (2026-12-13; कैप्चर पाइपलाइन: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md))। पुराने प्रोग्रामेटिक hero, फ़्लो डायग्राम और डेमो चित्र बाहरी लिंक के लिए `docs/assets/` में बने रहते हैं।
 
 README की तस्वीरें [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) से क्रमादेशित रूप से बनती हैं — hero बैनर Pillow से और संरचना-चित्र हाथ से लिखे SVG से — दोबारा चलाना सुरक्षित है; पुराना एक-संस्करण `dsh-medrec-qc-flow.svg` और टर्मिनल कैप्चर मौजूदा लिंक के लिए `docs/assets/` में रखे गए हैं, जबकि README केवल नए hero (चार फ़ाइलें, zh/en × हल्का/गहरा) और flow-v5 चित्र (हल्का और गहरा) का संदर्भ देते हैं।
 

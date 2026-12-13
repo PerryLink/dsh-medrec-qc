@@ -1,13 +1,12 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-medrec-qc/main/docs/assets/dsh-medrec-qc-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-medrec-qc/main/docs/assets/dsh-medrec-qc-hero-en-light.webp" width="100%" alt="dsh-medrec-qc banner: the left column carries the plugin name and two value lines; the right shows eight fields of an inpatient front-sheet export with the blank medical-record-number cell ringed in red, the MR-001 finding card underneath (row 1, found / basis / source), and the report readout: 1 issue, 14 skipped, error 1 · warn 0 · info 0">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-medrec-qc/main/docs/assets/dsh-medrec-qc-tool-card-2026-12-13.png" width="100%" alt="dsh-medrec-qc real tool-result card: the medrec_qc call expanded in the DeepSeek Harness Web UI, showing its input arguments and the tool's real medical-record front-sheet QC report (totals: 1 error · 0 warnings · 0 references; MR-001 has an empty 病案号 / medical record number; 14 further checks were not run)">
+
+<sub>Real screenshot (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): the Web UI rendering of the <code>medrec_qc</code> tool result — the absolute path of the sample inpatient front-sheet export as input and the tool's genuine Markdown QC report as output (totals: 1 error · 0 warnings · 0 references; MR-001: row 1's 病案号 / medical record number is empty, per attachment 1 of the 2016 national quality-control indicators; 14 further checks were not run). The session is a fixture built from the real tool output and loaded by the host, not a mockup.</sub>
 
 # dsh-medrec-qc
 
-Current version `0.2.21`.
+Current version `0.2.22`.
 
 **Check one inpatient front-sheet export and get back a line-by-line list of which row, which column, what differs, and which clause says so.**
 
@@ -417,6 +416,8 @@ Layout:
 | `tests/` | vitest; a compliant/violating fixture pair per rule |
 
 Topics: `dsh`, `dsh-plugin`, `deepseek-harness`, `deepseek`, `cordis`, `medrec`
+
+The README hero is now a **real tool-result-card screenshot**, `docs/assets/dsh-medrec-qc-tool-card-2026-12-13.png`: the tool's genuine output on the shipped `samples/quickstart` sample was turned by `make-session.mjs` into a host-validated v4 session fixture, rendered by the DSH v0.3.0-rc.1 Web UI in an isolated `DSH_HOME`, and captured with Playwright (2026-12-13; capture pipeline: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)). The generated older hero, flow and demo images stay in `docs/assets/` for external links.
 
 The README pictures are generated programmatically by [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) — the hero banner with Pillow, the structure diagram as hand-written SVG — and are safe to re-run; the older single-version `dsh-medrec-qc-flow.svg` and the terminal captures stay in `docs/assets/` for existing links, while the READMEs reference only the new hero (four files, zh/en × light/dark) and the flow-v5 diagram (light and dark).
 
