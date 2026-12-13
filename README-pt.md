@@ -7,6 +7,8 @@
 
 # dsh-medrec-qc
 
+Versão atual `0.2.21`.
+
 **Verifique uma exportação da folha frontal do prontuário e receba uma lista linha a linha: qual linha, qual coluna, o que diverge e qual cláusula sustenta.**
 
 Um verificador do DeepSeek Harness para arquivos médicos e equipes de controle de qualidade: o pacote de regras é dado, cada achado carrega sua citação, e ele apenas lista diferenças — nunca julga.

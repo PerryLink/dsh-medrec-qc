@@ -7,6 +7,8 @@
 
 # dsh-medrec-qc
 
+Versión actual `0.2.21`.
+
 **Revisa una exportación de la hoja frontal del historial clínico y devuelve una lista fila por fila: qué fila, qué columna, qué difiere y qué cláusula lo respalda.**
 
 Un verificador de DeepSeek Harness para archivos clínicos y equipos de control de calidad: el paquete de reglas es dato, cada hallazgo lleva su cita, y solo enumera diferencias — nunca dictamina.
