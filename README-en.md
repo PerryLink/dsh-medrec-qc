@@ -7,7 +7,7 @@
 
 # dsh-medrec-qc
 
-Current version `0.2.20`.
+Current version `0.2.21`.
 
 **Check one inpatient front-sheet export and get back a line-by-line list of which row, which column, what differs, and which clause says so.**
 
@@ -123,9 +123,9 @@ Every PerryLink plugin is listed in the built-in DSH Desktop market: **Market â†
 
 ### Examples
 
-![dsh-medrec-qc: real terminal run](https://raw.githubusercontent.com/PerryLink/dsh-medrec-qc/main/docs/assets/dsh-medrec-qc-demo.gif)
+![dsh-medrec-qc: illustrative terminal-output render](https://raw.githubusercontent.com/PerryLink/dsh-medrec-qc/main/docs/assets/dsh-medrec-qc-demo.gif)
 
-*Animated replay of a real run recorded in this repository.*
+*Illustrative mockup: animated frames rendered from the real command output in this repository (not a screenshot).*
 
 **Detailed walkthrough** â€” tool `medrec_qc`.
 

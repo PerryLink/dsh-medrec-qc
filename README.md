@@ -7,7 +7,7 @@
 
 # dsh-medrec-qc
 
-当前版本 `0.2.20`。
+当前版本 `0.2.21`。
 
 **核对一份病案首页导出表，逐条列出哪一行、哪一栏、差什么、依据哪条。**
 
@@ -40,9 +40,9 @@ dsh plugin --profile <name> add dsh-medrec-qc
 
 ## 它是什么
 
-![dsh-medrec-qc 真实终端运行](https://raw.githubusercontent.com/PerryLink/dsh-medrec-qc/main/docs/assets/dsh-medrec-qc-demo.gif)
+![dsh-medrec-qc 终端输出示意渲染](https://raw.githubusercontent.com/PerryLink/dsh-medrec-qc/main/docs/assets/dsh-medrec-qc-demo.gif)
 
-*本仓库一次真实运行的动图回放。*
+*示意动图（Illustrative mockup）：由本仓库真实命令输出渲染的示意帧，不是真实截图。*
 
 `dsh-medrec-qc` 读取一份住院病案首页导出表，每行一例出院病例，列名可以是国家绩效考核导出、卫生统计导出或医院本地导出的写法。它只核对这份材料自身：表格是否齐备、内部算术是否自洽、编码是否写成规则库规定的形式——必填栏有没有内容或按规范填 `-`，入出院时间是否填写、精确到分钟且前后不倒置，填写的实际住院天数是否与两个日期一致，主要诊断与主要手术的名称和编码是否同时填写，三级医师签名栏是否齐全，离院方式是否为规定代码，年龄与新生儿体重是否使用规定形式，其他诊断条数是否在配置上限内。
 
