@@ -6,7 +6,7 @@
 
 # dsh-medrec-qc
 
-Versión actual `0.2.22`.
+Versión actual `0.2.23`.
 
 **Revisa una exportación de la hoja frontal del historial clínico y devuelve una lista fila por fila: qué fila, qué columna, qué difiere y qué cláusula lo respalda.**
 
