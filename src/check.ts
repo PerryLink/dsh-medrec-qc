@@ -111,6 +111,7 @@ function checkRequiredFields(context: RuleContext): void {
   const ruleId = 'MR-001'
   const rule = ruleById(context.ruleset, ruleId)
   const keys = paramStrings(rule, 'fields', [])
+  const allowDash = rule.params.allowDash !== false
   if (keys.length === 0) {
     context.skip(ruleId, '规则库未配置必填字段清单')
     return
@@ -128,8 +129,10 @@ function checkRequiredFields(context: RuleContext): void {
     for (const key of present) {
       const cell = row.values[key]?.trim()
       // A real value satisfies the check; so does the `-` marker, because 附件1
-      // defines it as the way to say "there is nothing to record here".
-      if (cell !== undefined && cell !== '') continue
+      // defines it as the way to say "there is nothing to record here". A
+      // deployment that disables that convention (allowDash: false) still has to
+      // report the dash as a blank cell.
+      if (cell !== undefined && cell !== '' && (allowDash || cell !== '-')) continue
       context.add(
         ruleId,
         locatorOf(row, key),
@@ -240,16 +243,25 @@ function checkLengthOfStay(context: RuleContext): void {
 
 /** MR-005 and MR-007 — paired fields must be filled together. */
 function checkPairedFields(context: RuleContext): void {
+  const mr007 = ruleById(context.ruleset, 'MR-007')
+  const nameField = typeof mr007.params.nameField === 'string' ? mr007.params.nameField : '主要手术名称'
+  const codeField = typeof mr007.params.codeField === 'string' ? mr007.params.codeField : '主要手术编码'
+  const surgeryField = typeof mr007.params.hasSurgeryField === 'string' ? mr007.params.hasSurgeryField : '有手术操作'
+  const noSurgeryValues = new Set(['0', '否', 'n', 'no', 'false', '无', '未手术', '未操作', '没有'])
+  const surgeryIndicated = (row: CaseRow): boolean => {
+    const flag = field(row, surgeryField)
+    if (flag === undefined) return false
+    return !noSurgeryValues.has(flag.trim().toLowerCase())
+  }
   const specs: { ruleId: string; keys: readonly string[]; label: string; guard?: () => boolean }[] = [
     { ruleId: 'MR-005', keys: ['主要诊断名称', '主要诊断编码'], label: '主要诊断名称与编码' },
     {
       ruleId: 'MR-007',
-      keys: ['主要手术名称', '主要手术编码'],
+      keys: [nameField, codeField],
       label: '主要手术名称与编码',
-      guard: () => context.input.cases.some((row) => {
-        const flag = field(row, '有手术操作') ?? field(row, '主要手术名称') ?? field(row, '主要手术编码')
-        return flag !== undefined
-      }),
+      guard: () => context.input.cases.some((row) =>
+        surgeryIndicated(row) || field(row, nameField) !== undefined || field(row, codeField) !== undefined,
+      ),
     },
   ]
   for (const spec of specs) {
@@ -265,7 +277,17 @@ function checkPairedFields(context: RuleContext): void {
     for (const row of context.input.cases) {
       const filled = spec.keys.filter((key) => field(row, key) !== undefined)
       if (filled.length === 0) {
-        if (spec.ruleId === 'MR-007') continue
+        if (spec.ruleId === 'MR-007') {
+          if (!surgeryIndicated(row)) continue
+          context.add(
+            spec.ruleId,
+            locatorOf(row),
+            `${spec.label}均未填写，而「${surgeryField}」表明有手术或操作`,
+            `${spec.label}应同时填写`,
+            '按首页必填项目列表补齐主要手术名称与编码',
+          )
+          continue
+        }
         context.add(
           spec.ruleId,
           locatorOf(row),
@@ -417,6 +439,7 @@ function checkNeonatalWeight(context: RuleContext): void {
   const rule = ruleById(context.ruleset, ruleId)
   const keys = paramStrings(rule, 'fields', ['新生儿出生体重', '新生儿入院体重'])
   const multipleOf = paramNumber(rule, 'multipleOf', 10)
+  const unitHint = typeof rule.params.unitHint === 'string' && rule.params.unitHint.trim() !== '' ? rule.params.unitHint.trim() : '克'
   const present = keys.filter((key) => !columnAbsent(context.input, key))
   if (present.length === 0) {
     context.skip(ruleId, `材料未提供新生儿体重字段：${keys.join('、')}；本条不适用或无法检查`)
@@ -428,7 +451,7 @@ function checkNeonatalWeight(context: RuleContext): void {
       if (value === undefined) continue
       const numeric = value.replace(/[,\s]/g, '')
       if (!/^\d+$/.test(numeric)) {
-        context.add(ruleId, locatorOf(row, key), `「${key}」的值「${value}」不是整数克数`, `「${key}」要求精确到 ${multipleOf} 克`, '核对取值与单位')
+        context.add(ruleId, locatorOf(row, key), `「${key}」的值「${value}」不是整数${unitHint}数`, `「${key}」要求精确到 ${multipleOf} ${unitHint}`, '核对取值与单位')
         continue
       }
       if (Number.parseInt(numeric, 10) % multipleOf === 0) continue
@@ -436,7 +459,7 @@ function checkNeonatalWeight(context: RuleContext): void {
         ruleId,
         locatorOf(row, key),
         `「${key}」的值「${value}」不是 ${multipleOf} 的整数倍`,
-        `「${key}」要求精确到 ${multipleOf} 克`,
+        `「${key}」要求精确到 ${multipleOf} ${unitHint}`,
         '核对称重记录与实际填写单位',
       )
     }
@@ -560,20 +583,20 @@ function checkDeathDischarge(context: RuleContext): void {
   }
 }
 
-const CHECKERS: readonly ((context: RuleContext) => void)[] = [
-  checkRequiredFields,
-  checkTimes,
-  checkTimeOrder,
-  checkLengthOfStay,
-  checkPairedFields,
-  checkCodeForm,
-  checkSignatures,
-  checkDischargeMode,
-  checkAgeFormat,
-  checkNeonatalWeight,
-  checkOtherDiagnoses,
-  checkSexDiagnosis,
-  checkDeathDischarge,
+const CHECKERS: readonly { rules: readonly string[]; run: (context: RuleContext) => void }[] = [
+  { rules: ['MR-001'], run: checkRequiredFields },
+  { rules: ['MR-002'], run: checkTimes },
+  { rules: ['MR-003'], run: checkTimeOrder },
+  { rules: ['MR-004'], run: checkLengthOfStay },
+  { rules: ['MR-005', 'MR-007'], run: checkPairedFields },
+  { rules: ['MR-006', 'MR-008'], run: checkCodeForm },
+  { rules: ['MR-009'], run: checkSignatures },
+  { rules: ['MR-010'], run: checkDischargeMode },
+  { rules: ['MR-011'], run: checkAgeFormat },
+  { rules: ['MR-012'], run: checkNeonatalWeight },
+  { rules: ['MR-013'], run: checkOtherDiagnoses },
+  { rules: ['MR-014'], run: checkSexDiagnosis },
+  { rules: ['MR-015'], run: checkDeathDischarge },
 ]
 
 /**
@@ -603,7 +626,19 @@ export function runCheck(input: MedrecInput, ruleset: Ruleset, options: CheckOpt
     },
   }
 
-  for (const checker of CHECKERS) checker(context)
+  const active = (ruleId: string): boolean => !disabled.has(ruleId) && (only.size === 0 || only.has(ruleId))
+  const rawAdd = context.add
+  context.add = (ruleId, locator, found, expected, fix) => {
+    if (active(ruleId)) rawAdd(ruleId, locator, found, expected, fix)
+  }
+  const rawSkip = context.skip
+  context.skip = (ruleId, reason) => {
+    if (active(ruleId)) rawSkip(ruleId, reason)
+  }
+  for (const checker of CHECKERS) {
+    if (!checker.rules.some(active)) continue
+    checker.run(context)
+  }
 
   const withNote = (reason: string): string => (options.skipNotes === undefined ? reason : `${reason}；${options.skipNotes}`)
   const skipped: Skipped[] = disabledAsSkipped(ruleset, [...disabled], withNote('该规则在当前配置中被禁用'))
@@ -613,11 +648,6 @@ export function runCheck(input: MedrecInput, ruleset: Ruleset, options: CheckOpt
     if (disabled.has(ruleId) || (options.onlyRules.length > 0 && !only.has(ruleId))) continue
     skipped.push({ rule: ruleId, reason: withNote(reason) })
     already.add(ruleId)
-  }
-  for (const rule of ruleset.rules) {
-    if (disabled.has(rule.id) || base.fired.has(rule.id) || already.has(rule.id)) continue
-    if (options.onlyRules.length > 0 && !only.has(rule.id)) continue
-    skipped.push({ rule: rule.id, reason: withNote('材料满足该检查的前置条件且未发现差异条目') })
   }
   if (options.onlyRules.length > 0) {
     const notSelected = ruleset.rules.filter((rule) => !only.has(rule.id) && !disabled.has(rule.id))
@@ -636,5 +666,6 @@ export function runCheck(input: MedrecInput, ruleset: Ruleset, options: CheckOpt
     checkedAt: options.checkedAt,
     issues: context.issues,
     skipped,
+    warnings: input.warnings,
   })
 }

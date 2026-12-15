@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/PerryLink/dsh-medrec-qc/main/docs/assets/dsh-medrec-qc-tool-card-2026-12-13.png" width="100%" alt="Tarjeta real del resultado de dsh-medrec-qc: la llamada medrec_qc expandida en la interfaz web de DeepSeek Harness, con sus argumentos de entrada y el informe real de control del frontispicio del historial clínico (totales: 1 error · 0 avisos · 0 referencias; MR-001 tiene el 病案号 / número de historia vacío; 14 comprobaciones más no se ejecutaron)">
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-medrec-qc/main/docs/assets/dsh-medrec-qc-tool-card-2026-12-14.png" width="100%" alt="Tarjeta real del resultado de dsh-medrec-qc: la llamada medrec_qc expandida en la interfaz web de DeepSeek Harness, con sus argumentos de entrada y el informe real de control del frontispicio del historial clínico (totales: 1 error · 0 avisos · 0 referencias; MR-001 tiene el 病案号 / número de historia vacío; 2 comprobaciones más no se ejecutaron)">
 
-<sub>Captura real (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): representación de la interfaz web del resultado de <code>medrec_qc</code> — la ruta absoluta de la exportación de muestra de la hoja de rosto como entrada y el informe Markdown real de control de calidad como salida (totales: 1 error · 0 avisos · 0 referencias; MR-001: el 病案号 / número de historia de la fila 1 está vacío, según el anexo 1 de los indicadores nacionales de 2016; 14 comprobaciones más no se ejecutaron). La sesión es un fixture construido a partir de la salida real de la herramienta y cargado por el host, no un mockup.</sub>
+<sub>Captura real (2026-12-14, DSH <code>dsh-v0.3.0-rc.2</code>): representación de la interfaz web del resultado de <code>medrec_qc</code> — la ruta absoluta de la exportación de muestra de la hoja de rosto como entrada y el informe Markdown real de control de calidad como salida (totales: 1 error · 0 avisos · 0 referencias; MR-001: el 病案号 / número de historia de la fila 1 está vacío, según el anexo 1 de los indicadores nacionales de 2016; 2 comprobaciones más no se ejecutaron). La sesión es un fixture construido a partir de la salida real de la herramienta y cargado por el host, no un mockup.</sub>
 
 # dsh-medrec-qc
 
@@ -12,7 +12,7 @@ Versión actual `0.2.22`.
 
 Un verificador de DeepSeek Harness para archivos clínicos y equipos de control de calidad: el paquete de reglas es dato, cada hallazgo lleva su cita, y solo enumera diferencias — nunca dictamina.
 
-Última verificación: DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-12).
+Última verificación: DeepSeek Harness `dsh-v0.3.0-rc.2` (2026-12-12).
 
 [Instalar](#instalación-en-tres-pasos) · [Configuración](#configuración) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
@@ -47,7 +47,7 @@ Lee un archivo y devuelve una lista: sin red, sin llamadas al modelo, sin escrit
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-medrec-qc/main/docs/assets/dsh-medrec-qc-flow-v5-dark.svg">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-medrec-qc/main/docs/assets/dsh-medrec-qc-flow-v5-light.svg" width="100%" alt="Estructura de dsh-medrec-qc: parseMaterial() normaliza la exportación en 21 claves canónicas; runCheck() ejecuta las 15 reglas en tres niveles de gravedad (10 error / 4 warn / 1 info); en la muestra quickstart MR-001 se dispara, 12 reglas se ejecutan sin diferencias, MR-012 no tiene columna y MR-015 no tiene caso de fallecimiento; toda regla sin diferencia se escribe en skipped[] con su motivo; buildView() proyecta issues[] y skipped[] en markdown / reportJson, y la conclusión queda en manos de quien revisa">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-medrec-qc/main/docs/assets/dsh-medrec-qc-flow-v5-light.svg" width="100%" alt="Estructura de dsh-medrec-qc: parseMaterial() normaliza la exportación en 21 claves canónicas; runCheck() ejecuta las 15 reglas en tres niveles de gravedad (10 error / 4 warn / 1 info); en la muestra quickstart MR-001 se dispara, 12 reglas se ejecutan sin diferencias, MR-012 no tiene columna y MR-015 no tiene caso de fallecimiento; toda regla que no pudo ejecutarse se escribe en skipped[] con su motivo; buildView() proyecta issues[] y skipped[] en markdown / reportJson, y la conclusión queda en manos de quien revisa">
 </picture>
 
 ![dsh-medrec-qc: mockup ilustrativo (salida real renderizada) de terminal](https://raw.githubusercontent.com/PerryLink/dsh-medrec-qc/main/docs/assets/dsh-medrec-qc-demo.gif)
@@ -90,7 +90,7 @@ Lee un archivo y devuelve una lista: sin red, sin llamadas al modelo, sin escrit
    ```
    $ node samples/quickstart/run.mjs
    medrec_qc: 1 issue(s) — error 1, warn 0, info 0
-   skipped: 14
+   skipped: 2
    ```
 
    El material está en `samples/quickstart/input/MR-001-unsafe.yaml`, el resumen esperado en `samples/quickstart/expected/result.json`, y la captura en [docs/assets/quickstart.png](docs/assets/quickstart.png).
@@ -120,6 +120,7 @@ Todos los plugins de PerryLink aparecen en el mercado integrado de DSH Desktop: 
 |---|---|
 | `summary` | recuentos de `error` / `warn` / `info` |
 | `issueCount` / `skippedCount` | hallazgos / comprobaciones que no pudieron ejecutarse |
+| `warnings` | avisos no fatales al leer el material (arreglo; vacío si no hay ninguno) |
 | `markdown` | la lista legible por personas (lo que renderiza la herramienta) |
 | `reportJson` | el mismo informe como cadena JSON, para procesos posteriores |
 | `rulesetVersion` | versión del paquete de reglas, premisa de un informe reproducible |
@@ -198,6 +199,8 @@ cases:
 ~~~
 
 También se aceptan encabezados ingleses como `MEDICAL_RECORD_NO`, `ADMISSION_TIME`, `DISCHARGE_TIME` y `MAIN_DIAGNOSIS_CODE`, así que un hospital que ya exporta encabezados ASCII no necesita convertir nada. Una columna que el diccionario no puede mapear nunca se adivina: aparece en `warnings` y `unknownColumns`, porque una columna sin mapear es exactamente cómo una comprobación desaparece sin que nadie lo note.
+
+- **Los informes incluyen avisos de lectura** — la salida de la herramienta también trae un campo `warnings` (en la vista y en `reportJson`) con avisos no fatales al leer el material (columnas desconocidas, fechas y horas ilegibles, campos ausentes, etc.); es un arreglo vacío si no hay ninguno.
 
 ## Reglas y fuentes
 
@@ -372,7 +375,7 @@ Este plugin **no interfiere** con otros plugins del mismo perfil:
 
 | Superficie | Estado |
 |---|---|
-| Harness | Rango de pares `>=0.1.2-rc.1 <0.2.0 \|\| >=0.2.0-0 <0.3.0`, medido para aceptar tanto `0.2.0-rc.2` como `0.2.1-rc.2`; `engines.dsh` declara `>=0.2.1-0 <0.3.0` y el host lo impone desde 0.2.1 |
+| Harness | Rango de pares `>=0.1.2-rc.1 <0.2.0 \|\| >=0.1.5-alpha.1 <0.2.0 \|\| >=0.1.6-0 <0.2.0 \|\| >=0.1.7-0 <0.2.0 \|\| >=0.2.0-0 <0.4.0-0 \|\| >=0.2.1-0 <0.4.0-0 \|\| >=0.2.2-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0 \|\| >=0.3.0-0 <0.4.0-0`, medido para aceptar tanto `0.2.0-rc.2` como `0.2.1-rc.2`; `engines.dsh` declara `>=0.2.1-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0` y el host lo impone desde 0.2.1 |
 | Node | `^22.19.0 \|\| >=24.0.0` |
 | Plataformas | Todas (ESM puro; sin código nativo, sin red, sin llamadas al modelo) |
 | Modo de herramienta | Funciona en `native` y `ptc`; para un mes entero de altas usa `ptc`, el coste del esquema se paga una vez |
@@ -417,7 +420,7 @@ Estructura:
 
 Topics: `dsh`, `dsh-plugin`, `deepseek-harness`, `deepseek`, `cordis`, `medrec`
 
-El hero del README es ahora una **captura real de la tarjeta de resultado de la herramienta**, `docs/assets/dsh-medrec-qc-tool-card-2026-12-13.png`: la salida real de la herramienta sobre la muestra incluida en `samples/quickstart` se convirtió con `make-session.mjs` en una sesión fixture v4 validada por el host, la renderizó la interfaz web de DSH v0.3.0-rc.1 en un `DSH_HOME` aislado y se capturó con Playwright (2026-12-13; tubería de captura: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)). Los banners hero antiguos generados, el diagrama de flujo y las imágenes de demostración permanecen en `docs/assets/` para enlaces externos.
+El hero del README es ahora una **captura real de la tarjeta de resultado de la herramienta**, `docs/assets/dsh-medrec-qc-tool-card-2026-12-14.png`: la salida real de la herramienta sobre la muestra incluida en `samples/quickstart` se convirtió con `make-session.mjs` en una sesión fixture v4 validada por el host, la renderizó la interfaz web de DSH v0.3.0-rc.2 en un `DSH_HOME` aislado y se capturó con Playwright (2026-12-14; tubería de captura: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)). Los banners hero antiguos generados, el diagrama de flujo y las imágenes de demostración permanecen en `docs/assets/` para enlaces externos.
 
 Las imágenes del README se generan programáticamente con [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) —el banner hero con Pillow y el diagrama de estructura como SVG escrito a mano— y es seguro volver a ejecutarlo; el antiguo `dsh-medrec-qc-flow.svg` de una sola versión y las capturas de terminal se conservan en `docs/assets/` para los enlaces existentes, mientras que los README solo referencian el nuevo hero (cuatro archivos, zh/en × claro/oscuro) y el diagrama flow-v5 (claro y oscuro).
 

@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/PerryLink/dsh-medrec-qc/main/docs/assets/dsh-medrec-qc-tool-card-2026-12-13.png" width="100%" alt="dsh-medrec-qc का वास्तविक टूल-परिणाम कार्ड: DeepSeek Harness Web UI में medrec_qc कॉल खुला हुआ, उसके इनपुट आर्ग्युमेंट और वास्तविक मेडिकल-रिकॉर्ड फ्रंट-शीट QC रिपोर्ट (कुल: 1 त्रुटि · 0 चेतावनी · 0 संदर्भ; MR-001 का 病案号 खाली है; 14 और जाँचें नहीं चलीं)">
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-medrec-qc/main/docs/assets/dsh-medrec-qc-tool-card-2026-12-14.png" width="100%" alt="dsh-medrec-qc का वास्तविक टूल-परिणाम कार्ड: DeepSeek Harness Web UI में medrec_qc कॉल खुला हुआ, उसके इनपुट आर्ग्युमेंट और वास्तविक मेडिकल-रिकॉर्ड फ्रंट-शीट QC रिपोर्ट (कुल: 1 त्रुटि · 0 चेतावनी · 0 संदर्भ; MR-001 का 病案号 खाली है; 2 और जाँचें नहीं चलीं)">
 
-<sub>वास्तविक स्क्रीनशॉट (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): <code>medrec_qc</code> टूल-परिणाम का Web UI रेंडर — इनपुट में नमूना इनपेशेंट फ्रंट-शीट निर्यात का निरपेक्ष पाथ और आउटपुट में टूल की वास्तविक Markdown QC रिपोर्ट (कुल: 1 त्रुटि · 0 चेतावनी · 0 संदर्भ; MR-001: पंक्ति 1 का 病案号 खाली है, 2016 के राष्ट्रीय संकेतकों के अनुलग्नक 1 के अनुसार; 14 और जाँचें नहीं चलीं)। सत्र वास्तविक टूल-आउटपुट से बनाए fixture से लोड हुआ, कोई mockup नहीं।</sub>
+<sub>वास्तविक स्क्रीनशॉट (2026-12-14, DSH <code>dsh-v0.3.0-rc.2</code>): <code>medrec_qc</code> टूल-परिणाम का Web UI रेंडर — इनपुट में नमूना इनपेशेंट फ्रंट-शीट निर्यात का निरपेक्ष पाथ और आउटपुट में टूल की वास्तविक Markdown QC रिपोर्ट (कुल: 1 त्रुटि · 0 चेतावनी · 0 संदर्भ; MR-001: पंक्ति 1 का 病案号 खाली है, 2016 के राष्ट्रीय संकेतकों के अनुलग्नक 1 के अनुसार; 2 और जाँचें नहीं चलीं)। सत्र वास्तविक टूल-आउटपुट से बनाए fixture से लोड हुआ, कोई mockup नहीं।</sub>
 
 # dsh-medrec-qc
 
@@ -12,7 +12,7 @@
 
 मेडिकल रिकॉर्ड विभाग और गुणवत्ता-नियंत्रण टीमों के लिए DeepSeek Harness चेकर: नियम पैक डेटा है, हर निष्कर्ष के साथ उसका उद्धरण आता है, और यह केवल अंतर गिनाता है — कभी फ़ैसला नहीं करता।
 
-अंतिम सत्यापन: DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-12).
+अंतिम सत्यापन: DeepSeek Harness `dsh-v0.3.0-rc.2` (2026-12-12).
 
 [इंस्टॉल](#तीन-चरणों-में-शुरुआत) · [कॉन्फ़िगरेशन](#कॉन्फ़िगरेशन) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
@@ -47,7 +47,7 @@ dsh plugin --profile <name> add dsh-medrec-qc
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-medrec-qc/main/docs/assets/dsh-medrec-qc-flow-v5-dark.svg">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-medrec-qc/main/docs/assets/dsh-medrec-qc-flow-v5-light.svg" width="100%" alt="dsh-medrec-qc संरचना: parseMaterial() एक्सपोर्ट को 21 मानक कुंजियों में सामान्य करता है; runCheck() सभी 15 नियम तीन गंभीरता-स्तरों (10 error / 4 warn / 1 info) में चलाता है; quickstart नमूने में MR-001 पकड़ में आता है, 12 नियम बिना अंतर के चलते हैं, MR-012 में कॉलम नहीं है और MR-015 में मृत्यु-मामला नहीं है; जिस नियम में अंतर नहीं मिला वह कारण सहित skipped[] में जाता है; buildView() issues[] और skipped[] को markdown / reportJson में प्रोजेक्ट करता है, और निर्णय समीक्षक के पास रहता है">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-medrec-qc/main/docs/assets/dsh-medrec-qc-flow-v5-light.svg" width="100%" alt="dsh-medrec-qc संरचना: parseMaterial() एक्सपोर्ट को 21 मानक कुंजियों में सामान्य करता है; runCheck() सभी 15 नियम तीन गंभीरता-स्तरों (10 error / 4 warn / 1 info) में चलाता है; quickstart नमूने में MR-001 पकड़ में आता है, 12 नियम बिना अंतर के चलते हैं, MR-012 में कॉलम नहीं है और MR-015 में मृत्यु-मामला नहीं है; जो नियम चल नहीं सका वह कारण सहित skipped[] में जाता है; buildView() issues[] और skipped[] को markdown / reportJson में प्रोजेक्ट करता है, और निर्णय समीक्षक के पास रहता है">
 </picture>
 
 ![dsh-medrec-qc का इलस्ट्रेटिव टर्मिनल-आउटपुट रेंडर](https://raw.githubusercontent.com/PerryLink/dsh-medrec-qc/main/docs/assets/dsh-medrec-qc-demo.gif)
@@ -90,7 +90,7 @@ dsh plugin --profile <name> add dsh-medrec-qc
    ```
    $ node samples/quickstart/run.mjs
    medrec_qc: 1 issue(s) — error 1, warn 0, info 0
-   skipped: 14
+   skipped: 2
    ```
 
    सामग्री `samples/quickstart/input/MR-001-unsafe.yaml` में है, अपेक्षित सारांश `samples/quickstart/expected/result.json` में, और स्क्रीनशॉट [docs/assets/quickstart.png](docs/assets/quickstart.png) पर।
@@ -120,6 +120,7 @@ dsh plugin --profile <name> add dsh-medrec-qc
 |---|---|
 | `summary` | `error` / `warn` / `info` की गिनती |
 | `issueCount` / `skippedCount` | निष्कर्ष / वे जाँचें जो नहीं चल सकीं |
+| `warnings` | सामग्री पढ़ते समय की गैर-घातक चेतावनियाँ (सरणी; न हों तो खाली) |
 | `markdown` | मनुष्य के लिए पठनीय सूची (टूल यही प्रस्तुत करता है) |
 | `reportJson` | वही रिपोर्ट JSON स्ट्रिंग के रूप में, आगे की प्रक्रिया के लिए |
 | `rulesetVersion` | नियम पैक संस्करण, पुनरुत्पाद्य रिपोर्ट की शर्त |
@@ -198,6 +199,8 @@ cases:
 ~~~
 
 `MEDICAL_RECORD_NO`, `ADMISSION_TIME`, `DISCHARGE_TIME`, `MAIN_DIAGNOSIS_CODE` जैसे अंग्रेज़ी हेडर भी स्वीकार्य हैं, इसलिए जो अस्पताल पहले से ASCII हेडर निर्यात करता है उसे रूपांतरण की ज़रूरत नहीं। जिस कॉलम को शब्दकोश मैप नहीं कर पाता, उसका अनुमान कभी नहीं लगाया जाता: वह `warnings` और `unknownColumns` में आता है, क्योंकि बिना मैप हुआ कॉलम ही वह तरीका है जिससे कोई जाँच चुपचाप गायब हो जाती है।
+
+- **रिपोर्ट में पढ़ने की चेतावनियाँ शामिल हैं** — टूल आउटपुट में `warnings` फ़ील्ड भी है (व्यू और `reportJson` दोनों में) जो सामग्री पढ़ते समय मिली गैर-घातक चेतावनियाँ (अनजानी कॉलम, न पढ़ी जा सकने वाली तिथि/समय, छूटे क्षेत्र आदि) रखती है; न होने पर यह खाली सरणी होती है।
 
 ## नियम और स्रोत
 
@@ -372,7 +375,7 @@ cases:
 
 | सतह | स्थिति |
 |---|---|
-| Harness | पीयर रेंज `>=0.1.2-rc.1 <0.2.0 \|\| >=0.2.0-0 <0.3.0`, `0.2.0-rc.2` और `0.2.1-rc.2` दोनों को स्वीकारते हुए मापी गई; `engines.dsh` `>=0.2.1-0 <0.3.0` घोषित करता है और 0.2.1 से होस्ट इसे लागू करता है |
+| Harness | पीयर रेंज `>=0.1.2-rc.1 <0.2.0 \|\| >=0.1.5-alpha.1 <0.2.0 \|\| >=0.1.6-0 <0.2.0 \|\| >=0.1.7-0 <0.2.0 \|\| >=0.2.0-0 <0.4.0-0 \|\| >=0.2.1-0 <0.4.0-0 \|\| >=0.2.2-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0 \|\| >=0.3.0-0 <0.4.0-0`, `0.2.0-rc.2` और `0.2.1-rc.2` दोनों को स्वीकारते हुए मापी गई; `engines.dsh` `>=0.2.1-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0` घोषित करता है और 0.2.1 से होस्ट इसे लागू करता है |
 | Node | `^22.19.0 \|\| >=24.0.0` |
 | प्लेटफ़ॉर्म | सभी (शुद्ध ESM; कोई नेटिव कोड नहीं, कोई नेटवर्क नहीं, कोई मॉडल कॉल नहीं) |
 | टूल मोड | `native` और `ptc` दोनों में चलता है; पूरे महीने के डिस्चार्ज के लिए `ptc` उपयोग करें, स्कीमा लागत एक बार चुकाई जाती है |
@@ -417,7 +420,7 @@ node samples/quickstart/run.mjs   # बिल्ड के बाद
 
 Topics: `dsh`, `dsh-plugin`, `deepseek-harness`, `deepseek`, `cordis`, `medrec`
 
-README का hero अब **वास्तविक टूल-परिणाम स्क्रीनशॉट** है, `docs/assets/dsh-medrec-qc-tool-card-2026-12-13.png`: शामिल `samples/quickstart` नमूने पर टूल का वास्तविक आउटपुट `make-session.mjs` से होस्ट द्वारा सत्यापित v4 सत्र fixture बनाया गया, अलग `DSH_HOME` में DSH v0.3.0-rc.1 Web UI ने उसे रेंडर किया और Playwright से स्क्रीनशॉट लिया गया (2026-12-13; कैप्चर पाइपलाइन: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md))। पुराने प्रोग्रामेटिक hero, फ़्लो डायग्राम और डेमो चित्र बाहरी लिंक के लिए `docs/assets/` में बने रहते हैं।
+README का hero अब **वास्तविक टूल-परिणाम स्क्रीनशॉट** है, `docs/assets/dsh-medrec-qc-tool-card-2026-12-14.png`: शामिल `samples/quickstart` नमूने पर टूल का वास्तविक आउटपुट `make-session.mjs` से होस्ट द्वारा सत्यापित v4 सत्र fixture बनाया गया, अलग `DSH_HOME` में DSH v0.3.0-rc.2 Web UI ने उसे रेंडर किया और Playwright से स्क्रीनशॉट लिया गया (2026-12-14; कैप्चर पाइपलाइन: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md))। पुराने प्रोग्रामेटिक hero, फ़्लो डायग्राम और डेमो चित्र बाहरी लिंक के लिए `docs/assets/` में बने रहते हैं।
 
 README की तस्वीरें [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) से क्रमादेशित रूप से बनती हैं — hero बैनर Pillow से और संरचना-चित्र हाथ से लिखे SVG से — दोबारा चलाना सुरक्षित है; पुराना एक-संस्करण `dsh-medrec-qc-flow.svg` और टर्मिनल कैप्चर मौजूदा लिंक के लिए `docs/assets/` में रखे गए हैं, जबकि README केवल नए hero (चार फ़ाइलें, zh/en × हल्का/गहरा) और flow-v5 चित्र (हल्का और गहरा) का संदर्भ देते हैं।
 

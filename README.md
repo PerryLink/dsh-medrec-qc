@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/PerryLink/dsh-medrec-qc/main/docs/assets/dsh-medrec-qc-tool-card-2026-12-13.png" width="100%" alt="dsh-medrec-qc 真实工具结果卡片：DeepSeek Harness Web UI 中 medrec_qc 工具调用展开后的输入参数与工具真实返回的病案首页质控报告（统计：错误 1 · 提示 0 · 参考 0；MR-001 的「病案号」为空；另有 14 项检查未执行）">
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-medrec-qc/main/docs/assets/dsh-medrec-qc-tool-card-2026-12-14.png" width="100%" alt="dsh-medrec-qc 真实工具结果卡片：DeepSeek Harness Web UI 中 medrec_qc 工具调用展开后的输入参数与工具真实返回的病案首页质控报告（统计：错误 1 · 提示 0 · 参考 0；MR-001 的「病案号」为空；另有 2 项检查未执行）">
 
-<sub>真实截图（2026-12-13，DSH <code>dsh-v0.3.0-rc.1</code>）：Web UI 对 <code>medrec_qc</code> 工具结果的真实渲染——输入是样例病案首页导出的绝对路径，输出是工具真实返回的 Markdown 质控报告（统计：错误 1 · 提示 0 · 参考 0；MR-001：第 1 行「病案号」为空，依据《住院病案首页数据质量管理与控制指标（2016版）》附件1；另有 14 项检查未执行）。会话由真实工具输出构造成 fixture，再交给宿主读取与渲染，非示意图。</sub>
+<sub>真实截图（2026-12-14，DSH <code>dsh-v0.3.0-rc.2</code>）：Web UI 对 <code>medrec_qc</code> 工具结果的真实渲染——输入是样例病案首页导出的绝对路径，输出是工具真实返回的 Markdown 质控报告（统计：错误 1 · 提示 0 · 参考 0；MR-001：第 1 行「病案号」为空，依据《住院病案首页数据质量管理与控制指标（2016版）》附件1；另有 2 项检查未执行）。会话由真实工具输出构造成 fixture，再交给宿主读取与渲染，非示意图。</sub>
 
 # dsh-medrec-qc
 
@@ -12,7 +12,7 @@
 
 面向病案室与质控科的 DeepSeek Harness 检查器：规则库与代码分离，每条差异都带条款出处；只列差异，不下结论。
 
-最近一次核验：DeepSeek Harness `dsh-v0.3.0-rc.1`（2026-12-12）。
+最近一次核验：DeepSeek Harness `dsh-v0.3.0-rc.2`（2026-12-12）。
 
 [安装](#三步上手) · [配置](#配置) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
@@ -51,7 +51,7 @@ dsh plugin --profile <name> add dsh-medrec-qc
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-medrec-qc/main/docs/assets/dsh-medrec-qc-flow-v5-dark.svg">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-medrec-qc/main/docs/assets/dsh-medrec-qc-flow-v5-light.svg" width="100%" alt="dsh-medrec-qc 结构图：材料经 parseMaterial() 归一为 21 个规范键；runCheck() 逐条执行 15 条规则，按严重级分 10 error / 4 warn / 1 info 三档；样例 quickstart 中 MR-001 命中，12 条已执行无差异，MR-012 缺列、MR-015 无死亡病例；没进差异清单的规则全部写进 skipped[] 并带原因；issues[] 与 skipped[] 经 buildView() 投影为 markdown / reportJson，结论留给审核人">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-medrec-qc/main/docs/assets/dsh-medrec-qc-flow-v5-light.svg" width="100%" alt="dsh-medrec-qc 结构图：材料经 parseMaterial() 归一为 21 个规范键；runCheck() 逐条执行 15 条规则，按严重级分 10 error / 4 warn / 1 info 三档；样例 quickstart 中 MR-001 命中，12 条已执行无差异，MR-012 缺列、MR-015 无死亡病例；无法执行的规则写进 skipped[] 并带原因；issues[] 与 skipped[] 经 buildView() 投影为 markdown / reportJson，结论留给审核人">
 </picture>
 
 ## 三步上手
@@ -90,7 +90,7 @@ dsh plugin --profile <name> add dsh-medrec-qc
    ```
    $ node samples/quickstart/run.mjs
    medrec_qc: 1 issue(s) — error 1, warn 0, info 0
-   skipped: 14
+   skipped: 2
    ```
 
    材料在 `samples/quickstart/input/MR-001-unsafe.yaml`，期望摘要见 `samples/quickstart/expected/result.json`，截图见 [docs/assets/quickstart.png](docs/assets/quickstart.png)。
@@ -120,6 +120,7 @@ dsh plugin --profile <name> add dsh-medrec-qc
 |---|---|
 | `summary` | `error` / `warn` / `info` 三档计数 |
 | `issueCount` / `skippedCount` | 差异条数 / 未执行检查条数 |
+| `warnings` | 材料读取阶段的非致命提示（数组，无提示时为空） |
 | `markdown` | 给人看的清单（工具渲染的就是它） |
 | `reportJson` | 同一份报告的 JSON 串，便于下游处理 |
 | `rulesetVersion` | 规则库版本，报告可复现的前提 |
@@ -198,6 +199,8 @@ cases:
 ~~~
 
 也接受 `MEDICAL_RECORD_NO`、`ADMISSION_TIME`、`DISCHARGE_TIME`、`MAIN_DIAGNOSIS_CODE` 这类英文表头，已经导出 ASCII 列名的医院不必先做转换。字典映射不了的列不会猜：它出现在 `warnings` 与 `unknownColumns` 里——某个列名没对上，正是检查悄悄失效的方式。
+
+- **报告附带解析提示** —— 工具输出还包含 `warnings` 字段（ReportView 与 `reportJson` 均带），汇集材料读取阶段的非致命提示（未知列名、无法解析的时间戳、缺字段等）；没有提示时是空数组。
 
 ## 规则与依据
 
@@ -366,7 +369,7 @@ profile patch 覆盖示例：
 
 | 维度 | 状态 |
 |---|---|
-| Harness | 对等范围 `>=0.1.2-rc.1 <0.2.0 \|\| >=0.2.0-0 <0.3.0`，已实测接受 `0.2.0-rc.2` 与 `0.2.1-rc.2`；`engines.dsh` 声明 `>=0.2.1-0 <0.3.0`，0.2.1 起由宿主强制执行 |
+| Harness | 对等范围 `>=0.1.2-rc.1 <0.2.0 \|\| >=0.1.5-alpha.1 <0.2.0 \|\| >=0.1.6-0 <0.2.0 \|\| >=0.1.7-0 <0.2.0 \|\| >=0.2.0-0 <0.4.0-0 \|\| >=0.2.1-0 <0.4.0-0 \|\| >=0.2.2-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0 \|\| >=0.3.0-0 <0.4.0-0`，已实测接受 `0.2.0-rc.2` 与 `0.2.1-rc.2`；`engines.dsh` 声明 `>=0.2.1-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0`，0.2.1 起由宿主强制执行 |
 | Node | `^22.19.0 \|\| >=24.0.0` |
 | 平台 | 全平台（纯 ESM；无原生代码、无联网、不调用模型） |
 | 工具模式 | `native` / `ptc` 均可；批量校验整个月的出院病例建议 `ptc`，schema 成本只付一次 |
@@ -411,7 +414,7 @@ node samples/quickstart/run.mjs   # 需要先 build
 
 Topics：`dsh`, `dsh-plugin`, `deepseek-harness`, `deepseek`, `cordis`, `medrec`
 
-README 的 hero 已换成**真实工具结果截图** `docs/assets/dsh-medrec-qc-tool-card-2026-12-13.png`：工具在 `samples/quickstart` 自带样例上的真实输出经 `make-session.mjs` 构造成宿主校验通过的 v4 会话 fixture，再由隔离 `DSH_HOME` 中的 DSH v0.3.0-rc.1 Web UI 渲染并用 Playwright 截图（2026-12-13；采集管线见 [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)）。程序生成的旧 hero、流程图与演示图保留在 `docs/assets/` 供外链使用。
+README 的 hero 已换成**真实工具结果截图** `docs/assets/dsh-medrec-qc-tool-card-2026-12-14.png`：工具在 `samples/quickstart` 自带样例上的真实输出经 `make-session.mjs` 构造成宿主校验通过的 v4 会话 fixture，再由隔离 `DSH_HOME` 中的 DSH v0.3.0-rc.2 Web UI 渲染并用 Playwright 截图（2026-12-14；采集管线见 [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)）。程序生成的旧 hero、流程图与演示图保留在 `docs/assets/` 供外链使用。
 
 README 配图由 [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) 程序化生成——hero 横幅用 Pillow 画、结构图用手写 SVG 画——可重复执行；旧的单版 `dsh-medrec-qc-flow.svg` 与终端截图保留在 `docs/assets/` 供外链使用，README 只引用新生成的 hero（`zh`/`en` × 深浅四版）与 flow-v5 结构图（深浅双版）。
 

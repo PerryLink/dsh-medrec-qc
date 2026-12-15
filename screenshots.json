@@ -14,17 +14,17 @@
     "illustrative": true
   },
   {
-    "path": "docs/assets/dsh-medrec-qc-tool-card-2026-12-13.png",
+    "path": "docs/assets/dsh-medrec-qc-tool-card-2026-12-14.png",
     "kind": "tool-result-card",
-    "alt": "dsh-medrec-qc real tool-result card: the medrec_qc call expanded in the DeepSeek Harness Web UI, showing its input arguments and the tool's real medical-record front-sheet QC report (totals: 1 error · 0 warnings · 0 references; MR-001 has an empty 病案号 / medical record number; 14 further checks were not run)",
-    "caption": "Real screenshot: the DSH v0.3.0-rc.1 Web UI rendering the medrec_qc tool result from a fixture session built with the plugin's real output on samples/quickstart/input/MR-001-unsafe.yaml (1 error: MR-001 empty 病案号 on row 1, cited to the 2016 national quality-control indicators; 14 checks skipped). Not a mockup.",
+    "alt": "dsh-medrec-qc real tool-result card: the medrec_qc call expanded in the DeepSeek Harness Web UI, showing its input arguments and the tool's real medical-record front-sheet QC report (totals: 1 error · 0 warnings · 0 references; MR-001 has an empty 病案号 / medical record number; 2 further checks were not run)",
+    "caption": "Real screenshot: the DSH v0.3.0-rc.2 Web UI rendering the medrec_qc tool result from a fixture session built with the plugin's real output on samples/quickstart/input/MR-001-unsafe.yaml (1 error: MR-001 empty 病案号 on row 1, cited to the 2016 national quality-control indicators; 2 checks skipped). Not a mockup.",
     "real": true,
-    "dsh_version": "dsh-v0.3.0-rc.1",
-    "captured_at": "2026-12-13T13:03:22.683Z",
+    "dsh_version": "dsh-v0.3.0-rc.2",
+    "captured_at": "2026-12-14T16:22:58.754Z",
     "viewport": "1440x900",
-    "session_fixture": "00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-l/toolview-medrec-qc-20261213/session.v4.jsonl",
-    "session_id": "toolview-medrec-qc-20261213",
-    "generation_command": "DSH_HOME=<isolated> dsh web --no-open --port <p>  # then node fixtures-l/scripts/capture-real-v3.mjs <token-url-file> toolview-medrec-qc-20261213 medrec_qc docs/assets/dsh-medrec-qc-tool-card-2026-12-13.png capture-facts.json",
+    "session_fixture": "00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-r4/sessions/toolview-medrec-qc-20261214/session.v4.jsonl",
+    "session_id": "toolview-medrec-qc-20261214",
+    "generation_command": "DSH_HOME=<isolated> node apps/cli/lib/bin.js web --no-open --port <p>  # then node fixtures-r4/capture-r4.mjs <token-url-file> toolview-medrec-qc-20261214 medrec_qc docs/assets/dsh-medrec-qc-tool-card-2026-12-14.png fixtures-r4/facts/facts-medrec.json",
     "selectors": {
       "tool_card": "[data-tool=\"medrec_qc\"]",
       "card_state_ok": "[data-tool=\"medrec_qc\"][data-state=\"ok\"]",
@@ -39,10 +39,11 @@
       "output section is the tool's real render() text, starting with \"# dsh-medrec-qc 检查结果\"",
       "output contains \"统计：错误 1 · 提示 0 · 参考 0\", \"## 差异明细\" and \"### error（1 条）\"",
       "output contains \"`MR-001` [第1行 · 字段 病案号] 「病案号」为空\" and the 2016 national-indicator citation",
-      "output contains \"以下 14 项检查未执行\" and \"`MR-012`：材料未提供新生儿体重字段\"",
+      "output contains \"以下 2 项检查未执行\" and \"`MR-012`：材料未提供新生儿体重字段\"",
       "zero page errors; viewport 1440x900; PNG ≤ 400 KB"
     ],
-    "image_sha256": "31e0604f3129420d96bc9597afe0581d448aa29322d06f832373854b78e6a894",
-    "image_bytes": 100641
+    "image_sha256": "78905b59154c395ffcdae91f05e60d8f5f739eb5aa9ea92a4f990ce065562d12",
+    "image_bytes": 126490,
+    "image_dimensions": "1440x900"
   }
 ]

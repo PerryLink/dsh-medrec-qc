@@ -128,7 +128,6 @@ rules:
       source: http://hncis.hnwsjk.cn/bingan/upload/files/2024/6/61f8f4ed5c7051ae.pdf
     params:
       field: 实际住院天数
-      allowZero: true
     note: 计天规则为「出院日 − 入院日」，同日入出院计 0 天；原文示例中 6/12 入院、6/15 出院计 3 天，与末日不计的算法一致。
 
   - id: MR-005
