@@ -6,7 +6,7 @@
 
 # dsh-medrec-qc
 
-Current version `0.2.24`.
+Current version `0.2.25`.
 
 **Check one inpatient front-sheet export and get back a line-by-line list of which row, which column, what differs, and which clause says so.**
 

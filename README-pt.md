@@ -6,7 +6,7 @@
 
 # dsh-medrec-qc
 
-Versão atual `0.2.24`.
+Versão atual `0.2.25`.
 
 **Verifique uma exportação da folha frontal do prontuário e receba uma lista linha a linha: qual linha, qual coluna, o que diverge e qual cláusula sustenta.**
 
