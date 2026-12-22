@@ -1,6 +1,6 @@
 {
   "name": "dsh-medrec-qc",
-  "version": "0.2.26",
+  "version": "0.2.27",
   "description": "面向病案室与质控科的 DeepSeek Harness 纯本地核查插件：依据国卫办医发〔2016〕24号与卫医政发〔2011〕84号核对住院病案首页必填项、住院天数、诊断与手术编码形式及医师签名，输出逐行差异清单。",
   "type": "module",
   "main": "lib/index.mjs",
