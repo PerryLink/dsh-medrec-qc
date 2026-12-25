@@ -114,3 +114,36 @@ export function runMedrecQcV2(
     passedDeterministicGate: !deterministicFindings.some((f) => f.severity === 'blocker'),
   };
 }
+
+export const DRAFT_WATERMARK = 'DRAFT — UNREVIEWED';
+export const AI_ASSISTED_NOTICE = 'AI 辅助生成 · 仅供病历形式质控参考，不构成临床诊疗或处方意见';
+
+export interface MedrecExportOptions {
+  readonly isPrescription?: boolean;
+  /** Host-only non-LLM offline release token; LLM-supplied confirmedBy strings are ignored. */
+  readonly hostReleaseToken?: string;
+  readonly expectedHostReleaseToken?: string;
+  readonly confirmedBy?: string;
+}
+
+const PRESCRIPTION_PATTERN = /(?:处方笺|开具处方|临床处方|处方用药剂量|Rx\s*:)/i;
+
+export function sealMedrecExport(content: string, options: MedrecExportOptions = {}): {
+  readonly watermarked: boolean;
+  readonly text: string;
+} {
+  if (options.isPrescription || PRESCRIPTION_PATTERN.test(content)) {
+    throw new Error('Medical safety hard-block: prescription generation/export is strictly forbidden.');
+  }
+  const canStrip =
+    typeof options.hostReleaseToken === 'string' &&
+    options.hostReleaseToken.length >= 16 &&
+    options.hostReleaseToken === options.expectedHostReleaseToken;
+  if (canStrip) {
+    return { watermarked: false, text: content };
+  }
+  return {
+    watermarked: true,
+    text: `> **[${DRAFT_WATERMARK}]** ${AI_ASSISTED_NOTICE}\n\n${content}`,
+  };
+}

@@ -13,6 +13,9 @@ import { loadRulesetFile } from './shared/memo.ts'
 export const name = 'dsh-medrec-qc'
 export const inject = ['tools']
 export { Config }
+export { REPORT_SCHEMA, toPerrylinkReportV1, renderFallbackMarkdown } from './report-v1.ts'
+export type { PerrylinkReportV1, ReportV1Finding } from './report-v1.ts'
+export { DRAFT_WATERMARK, AI_ASSISTED_NOTICE, sealMedrecExport } from './v2-compliance-v2.ts'
 
 /** Tool id exposed to the model, and the row id in `cordis.patch.yml`. */
 export const TOOL_NAME = 'medrec_qc'
