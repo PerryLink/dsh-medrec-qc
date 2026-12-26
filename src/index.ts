@@ -9,6 +9,8 @@ import { runCheck } from './check.ts'
 import { MaterialError, parseMaterial } from './parse.ts'
 import { buildView } from './view.ts'
 import { loadRulesetFile } from './shared/memo.ts'
+import { registerPluginSkill } from './skill.ts'
+import { COMMAND_NAME, registerMedrecCommand } from './command.ts'
 
 export const name = 'dsh-medrec-qc'
 export const inject = ['tools']
@@ -19,6 +21,7 @@ export { DRAFT_WATERMARK, AI_ASSISTED_NOTICE, sealMedrecExport } from './v2-comp
 
 /** Tool id exposed to the model, and the row id in `cordis.patch.yml`. */
 export const TOOL_NAME = 'medrec_qc'
+export { COMMAND_NAME }
 
 /**
  * Locate a package-owned file such as the rule pack.
@@ -77,15 +80,35 @@ async function readMaterial(file: string | undefined, material: string | undefin
  * @param config - validated configuration.
  */
 export function apply(ctx: Context, config: ConfigShape): () => void {
+  (ctx as { inject?: (deps: string[], cb: (skillCtx: { effect?: (fn: () => () => void, label?: string) => void }) => void) => void }).inject?.(['skills'], (skillCtx) => {
+    if (typeof skillCtx.effect === 'function') {
+      skillCtx.effect(() => {
+        const dispose = registerPluginSkill(skillCtx)
+        return () => dispose?.()
+      }, 'medrec-qc.skill')
+    } else {
+      registerPluginSkill(skillCtx)
+    }
+  })
+  ;(ctx as { inject?: (deps: string[], cb: (cmdCtx: { effect?: (fn: () => () => void, label?: string) => void; commands?: any }) => void) => void }).inject?.(['commands'], (cmdCtx) => {
+    if (typeof cmdCtx.effect === 'function') {
+      cmdCtx.effect(() => {
+        const dispose = registerMedrecCommand(cmdCtx, config, name, resolvePackageFile)
+        return () => dispose?.()
+      }, 'medrec-qc.command')
+    } else {
+      registerMedrecCommand(cmdCtx, config, name, resolvePackageFile)
+    }
+  })
   return ctx.tools.register(
     defineTool({
       name: TOOL_NAME,
       description:
         '病案首页形式质控与逻辑矛盾提示（依据国卫办医发〔2016〕24号等公开文件，仅提示差异，不作出定性结论）本工具只列出材料与所引条款之间的字面差异，供人工复核，不作出任何定性结论。' +
-        '材料为 JSON 或 YAML；无法执行的检查会列在 skipped 中。',
+        '材料支持 JSON、YAML、CSV 或 TSV；无法执行的检查会列在 skipped 中。',
       parameters: {
-        file: { type: 'string', description: '材料文件绝对路径（JSON 或 YAML）。与 material 二选一。' },
-        material: { type: 'string', description: '内联材料文本（JSON 或 YAML）。与 file 二选一。' },
+        file: { type: 'string', description: '材料文件绝对路径（JSON / YAML / CSV / TSV）。与 material 二选一。' },
+        material: { type: 'string', description: '内联材料文本（JSON / YAML / CSV / TSV）。与 file 二选一。' },
         rulesFile: { type: 'string', description: '覆盖配置中的规则库路径（相对插件包根或绝对路径）。' },
         only: {
           type: 'array',
