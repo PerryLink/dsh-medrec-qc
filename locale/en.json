@@ -1,6 +1,7 @@
 {
   "meta": {
     "title": "Medical record front-sheet QC",
-    "description": "Check one inpatient front-sheet export and get back a line-by-line list of which row, which column, what differs, and which clause says so."
+    "description": "Check one inpatient front-sheet export and get back a line-by-line list of which row, which column, what differs, and which clause says so.",
+    "detail": "docs/MARKET-en.md"
   }
 }
